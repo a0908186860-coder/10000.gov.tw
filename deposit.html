@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>直接入帳｜財政部</title>
+  <!-- 載入思源黑體以呈現清晰的台灣公部門圖卡風格 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-main: #eb4a8d;
+      --pink-dark: #c93472;
+      --orange-accent: #e67e22;
+      --text-dark: #333333;
+      --check-bg: #6b2d46;
+      --bg-card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f4f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* 主圖卡容器 */
+    .infographic-card {
+      width: 100%;
+      max-width: 800px;
+      background-color: var(--bg-card);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    /* 頂部粉紅區塊 */
+    .header {
+      background-color: var(--pink-main);
+      color: #ffffff;
+      padding: 36px 44px 48px;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .header-title {
+      font-size: clamp(3.2rem, 11vw, 7.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .header-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .mof-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(1rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+    }
+
+    .mof-logo {
+      width: 28px;
+      height: 28px;
+      background: #f5e68b;
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      color: #2b4c3f;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .header-date {
+      font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* 波浪分隔線 */
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      background-image: radial-gradient(circle at 12px 18px, var(--bg-card) 12px, transparent 13px);
+      background-size: 24px 18px;
+      background-repeat: repeat-x;
+    }
+
+    /* 內容區塊 */
+    .content {
+      padding: 28px 44px 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .subtitle {
+      font-size: clamp(1.35rem, 4vw, 2.55rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .highlight-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .badge-pill {
+      background-color: var(--pink-main);
+      color: #fff6c2;
+      font-size: clamp(1.3rem, 3.6vw, 2.3rem);
+      font-weight: 900;
+      padding: 4px 26px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+
+    .date-highlight {
+      font-size: clamp(1.8rem, 5vw, 3.1rem);
+      font-weight: 900;
+      color: var(--orange-accent);
+      line-height: 1;
+    }
+
+    .date-highlight span {
+      color: var(--pink-main);
+      font-size: 0.85em;
+      margin-left: 6px;
+    }
+
+    .dashed-line {
+      border: none;
+      border-top: 2px dashed #b5b5b5;
+      margin: 20px 0 26px;
+    }
+
+    /* 清單樣式 */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background-color: var(--check-bg);
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .check-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: #ffffff;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .item-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      color: var(--text-dark);
+    }
+
+    .item-title {
+      font-size: clamp(1.2rem, 3vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .item-desc {
+      font-size: clamp(0.9rem, 2vw, 1.12rem);
+      font-weight: 700;
+      color: #444444;
+      line-height: 1.45;
+    }
+
+    /* 雙欄區塊 */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px 24px;
+      margin-top: 16px;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 右下角裝飾徽章 */
+    .corner-badge {
+      position: absolute;
+      right: -32px;
+      bottom: -32px;
+      width: 230px;
+      height: 155px;
+      background-color: var(--pink-main);
+      border-top-left-radius: 140px;
+      color: #ffffff;
+      padding: 28px 42px 36px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: -4px -4px 16px rgba(235, 74, 141, 0.25);
+    }
+
+    .corner-top {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .corner-main {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .corner-num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .coin-group {
+      display: flex;
+      gap: 3px;
+    }
+
+    .coin {
+      width: 26px;
+      height: 26px;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .corner-sub {
+      font-size: 0.58rem;
+      margin-top: 4px;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
+    /* 手機版響應式調整 */
+    @media (max-width: 640px) {
+      .header {
+        padding: 24px 20px 36px;
+      }
+      .content {
+        padding: 20px 20px 130px;
+      }
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .corner-badge {
+        transform: scale(0.85);
+        transform-origin: bottom right;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="infographic-card">
+    <!-- 頂部標題區 -->
+    <header class="header">
+      <h1 class="header-title">直接入帳</h1>
+      <div class="header-meta">
+        <div class="mof-brand">
+          <span class="mof-logo" aria-hidden="true">財</span>
+          <span>財政部</span>
+        </div>
+        <div class="header-date">2027.02.01</div>
+      </div>
+      <div class="wave-divider" aria-hidden="true"></div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <section class="content">
+      <h2 class="subtitle">已有例行性領取政府津貼或年金者</h2>
+
+      <div class="highlight-row">
+        <span class="badge-pill">免登記</span>
+        <div class="date-highlight">2/7<span>入帳</span></div>
+      </div>
+
+      <hr class="dashed-line">
+
+      <!-- 單欄項目 -->
+      <ul class="check-list">
+        <li class="check-item">
+          <span class="check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="item-text">
+            <span class="item-title">勞保年金</span>
+            <span class="item-desc">（含老年年金、失能年金、遺屬年金）</span>
+          </div>
+        </li>
+
+        <li class="check-item">
+          <span class="check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="item-text">
+            <span class="item-title">災保年金</span>
+            <span class="item-desc">（含失能年金、遺屬年金）</span>
+          </div>
+        </li>
+
+        <li class="check-item">
+          <span class="check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="item-text">
+            <span class="item-title">國民年金</span>
+            <span class="item-desc">（含老年年金、遺屬年金、身障年金、身障基本保證年金、老年基本保證年金、原住民給付）</span>
+          </div>
+        </li>
+
+        <li class="check-item">
+          <span class="check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="item-text">
+            <span class="item-title">老農津貼</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 雙欄項目 -->
+      <div class="two-col-grid">
+        <ul class="col-stack">
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text"><span class="item-title">農民退休儲金</span></div>
+          </li>
+
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text"><span class="item-title">勞工退休金之月退休金</span></div>
+          </li>
+
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text"><span class="item-title">身心障礙者生活補助費</span></div>
+          </li>
+
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text"><span class="item-title">中低收入老人生活津貼</span></div>
+          </li>
+
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text"><span class="item-title">安置兒少</span></div>
+          </li>
+        </ul>
+
+        <ul class="col-stack">
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text">
+              <span class="item-title">各級政府機關因公派駐國外無戶籍人員及其具我國國籍眷屬</span>
+            </div>
+          </li>
+
+          <li class="check-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="item-text"><span class="item-title">公費就養榮民</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 右下角徽章 -->
+    <aside class="corner-badge" aria-label="全民+1 政府相挺 普發現金">
+      <div class="corner-top">全民+1 政府相挺</div>
+      <div class="corner-main">
+        <span class="corner-num">1</span>
+        <div class="coin-group">
+          <span class="coin">普</span>
+          <span class="coin">發</span>
+          <span class="coin">現</span>
+          <span class="coin">金</span>
+        </div>
+      </div>
+      <div class="corner-sub">/ 減輕負擔 · 安定經濟 · 照顧民生 · 均衡發展 /</div>
+    </aside>
+  </main>
+
+</body>
+</html>
