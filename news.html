@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登記時程｜身分證及居留證尾號分流登記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-header: #f54291;
+      --pink-accent: #e91e78;
+      --pink-icon: #e83482;
+      --pink-border: #efc1d6;
+      --pink-bg: #fffafb;
+      --orange-date: #e8551f;
+      --orange-banner: #f04a2b;
+      --text-dark: #262626;
+      --yellow-ray: #f8b71c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* 主卡片容器 */
+    .schedule-card {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      background-color: var(--pink-bg);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(233, 30, 120, 0.12);
+      border-radius: 4px;
+    }
+
+    /* 頂部粉紅標題區 */
+    .header {
+      position: relative;
+      background: linear-gradient(180deg, #f857a0 0%, var(--pink-header) 100%);
+      padding: 24px 24px 30px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    /* 底部波浪邊緣 */
+    .header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 10px;
+      background-image: radial-gradient(circle at 12px 11px, var(--pink-bg) 8px, transparent 8.5px);
+      background-size: 24px 10px;
+      background-repeat: repeat-x;
+    }
+
+    .main-title {
+      font-size: clamp(3rem, 11vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      text-shadow: 0 5px 0 rgba(185, 16, 92, 0.75);
+      margin-right: 12%;
+    }
+
+    /* 右上角資訊標籤 */
+    .info-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .info-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      font-weight: 700;
+    }
+
+    .info-icon {
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-date {
+      font-size: clamp(0.85rem, 2.6vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    /* 內容區塊 */
+    .content {
+      padding: 20px 28px 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 副標題 */
+    .subtitle {
+      text-align: center;
+      font-size: clamp(1.35rem, 5.2vw, 2.1rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle .highlight {
+      color: var(--pink-accent);
+    }
+
+    /* 分流時程清單 */
+    .schedule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: clamp(1.1rem, 4.3vw, 1.65rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 44%;
+    }
+
+    .check-circle {
+      flex-shrink: 0;
+      width: clamp(24px, 5.5vw, 32px);
+      height: clamp(24px, 5.5vw, 32px);
+      background-color: var(--pink-icon);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-circle svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .tail-num {
+      color: var(--pink-accent);
+      margin-left: 4px;
+    }
+
+    .divider {
+      width: 2px;
+      height: 1.15em;
+      background-color: #e9a3c2;
+      margin: 0 18px;
+      flex-shrink: 0;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 44%;
+    }
+
+    .date-text {
+      color: var(--orange-date);
+    }
+
+    /* 橘紅色全部開放橫幅 */
+    .all-open-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .all-open-banner {
+      background-color: var(--orange-banner);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: clamp(1.15rem, 4.6vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(240, 74, 43, 0.25);
+    }
+
+    .outline-check {
+      flex-shrink: 0;
+      width: clamp(28px, 6.5vw, 38px);
+      height: clamp(28px, 6.5vw, 38px);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outline-check svg {
+      width: 62%;
+      height: 62%;
+    }
+
+    /* 右上角黃色放射裝飾線 */
+    .spark-rays {
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+    }
+
+    /* 底部提醒文字 */
+    .notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(0.95rem, 3.6vw, 1.38rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      padding-right: 90px;
+    }
+
+    .alert-icon {
+      flex-shrink: 0;
+      width: clamp(26px, 5.5vw, 32px);
+      height: clamp(26px, 5.5vw, 32px);
+      background-color: var(--pink-icon);
+      color: #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9em;
+      font-weight: 900;
+    }
+
+    .notice .highlight {
+      color: var(--pink-accent);
+    }
+
+    /* 右下角粉紅圓弧與日曆插圖 */
+    .corner-deco {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 132px;
+      height: 112px;
+      background-color: var(--pink-header);
+      border-radius: 50% 0 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px 14px 0;
+      z-index: 1;
+    }
+
+    .calendar-svg {
+      width: 62px;
+      height: 62px;
+    }
+
+    /* 小螢幕微調 */
+    @media (max-width: 480px) {
+      .content {
+        padding: 16px 14px 22px;
+      }
+      .schedule-item {
+        padding: 8px 12px;
+      }
+      .divider {
+        margin: 0 10px;
+      }
+      .item-left {
+        gap: 6px;
+      }
+      .notice {
+        padding-right: 72px;
+      }
+      .corner-deco {
+        width: 104px;
+        height: 90px;
+        right: -18px;
+        bottom: -18px;
+      }
+      .calendar-svg {
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="schedule-card" role="region" aria-label="登記時程資訊">
+    <!-- 頂部粉紅標題區 -->
+    <header class="header">
+      <h1 class="main-title">登記時程</h1>
+      <div class="info-badge">
+        <div class="info-badge-top">
+          <span class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="#262626">
+              <path d="M12 2L4 7v2h16V7l-8-5zm-6 9v7H4v2h16v-2h-2v-7h-2v7h-3v-7h-2v7H8v-7H6z"/>
+            </svg>
+          </span>
+          <span>登記資訊</span>
+        </div>
+        <div class="info-date">2027.02.01</div>
+      </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <section class="content">
+      <h2 class="subtitle">
+        身分證及居留證<span class="highlight">尾號分流</span>登記
+      </h2>
+
+      <!-- 分流日期清單 -->
+      <ul class="schedule-list">
+        <li class="schedule-item">
+          <div class="item-left">
+            <span class="check-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>尾號<span class="tail-num">0、1</span></span>
+          </div>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="item-right">
+            <span class="date-text">2027/2/1</span>
+            <span>登記</span>
+          </div>
+        </li>
+
+        <li class="schedule-item">
+          <div class="item-left">
+            <span class="check-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>尾號<span class="tail-num">2、3</span></span>
+          </div>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="item-right">
+            <span class="date-text">2027/2/2</span>
+            <span>登記</span>
+          </div>
+        </li>
+
+        <li class="schedule-item">
+          <div class="item-left">
+            <span class="check-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>尾號<span class="tail-num">4、5</span></span>
+          </div>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="item-right">
+            <span class="date-text">2027/2/3</span>
+            <span>登記</span>
+          </div>
+        </li>
+
+        <li class="schedule-item">
+          <div class="item-left">
+            <span class="check-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>尾號<span class="tail-num">6、7</span></span>
+          </div>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="item-right">
+            <span class="date-text">2027/2/4</span>
+            <span>登記</span>
+          </div>
+        </li>
+
+        <li class="schedule-item">
+          <div class="item-left">
+            <span class="check-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>尾號<span class="tail-num">8、9</span></span>
+          </div>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="item-right">
+            <span class="date-text">2027/2/5</span>
+            <span>登記</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 全部號碼開放橫幅 -->
+      <div class="all-open-wrapper">
+        <div class="all-open-banner">
+          <span class="outline-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>2027/2/6 開放全部號碼登記</span>
+        </div>
+        <!-- 右上角黃色線條裝飾 -->
+        <svg class="spark-rays" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <line x1="10" y1="16" x2="15" y2="5" stroke="#f8b71c" stroke-width="4" stroke-linecap="round"/>
+          <line x1="18" y1="22" x2="29" y2="14" stroke="#f8b71c" stroke-width="4" stroke-linecap="round"/>
+          <line x1="22" y1="30" x2="34" y2="28" stroke="#f8b71c" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 底部提醒 -->
+      <footer class="notice">
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <p>請依指定日期登記，<span class="highlight">避免系統壅塞</span></p>
+      </footer>
+    </section>
+
+    <!-- 右下角日曆裝飾 -->
+    <div class="corner-deco" aria-hidden="true">
+      <svg class="calendar-svg" viewBox="0 0 80 80" fill="none">
+        <!-- 閃亮線條 -->
+        <line x1="56" y1="14" x2="59" y2="6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="63" y1="19" x2="70" y2="14" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="66" y1="27" x2="74" y2="26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <!-- 日曆主體 -->
+        <rect x="12" y="20" width="44" height="40" rx="7" fill="#ffffff"/>
+        <rect x="12" y="20" width="44" height="12" rx="5" fill="#f7a1c4"/>
+        <!-- 日曆掛環 -->
+        <rect x="21" y="13" width="5" height="12" rx="2.5" fill="#ffffff" stroke="#e83482" stroke-width="1.5"/>
+        <rect x="42" y="13" width="5" height="12" rx="2.5" fill="#ffffff" stroke="#e83482" stroke-width="1.5"/>
+        <!-- 日曆格子 -->
+        <rect x="18" y="37" width="7" height="6" rx="1.5" fill="#c95b8b"/>
+        <rect x="28" y="37" width="7" height="6" rx="1.5" fill="#c95b8b"/>
+        <rect x="38" y="37" width="7" height="6" rx="1.5" fill="#c95b8b"/>
+        <rect x="18" y="47" width="7" height="6" rx="1.5" fill="#c95b8b"/>
+        <rect x="28" y="47" width="7" height="6" rx="1.5" fill="#c95b8b"/>
+        <!-- 右下角打勾圓章 -->
+        <circle cx="53" cy="54" r="13" fill="#ffffff" stroke="#f54291" stroke-width="3"/>
+        <polyline points="47 54 51 58 59 50" fill="none" stroke="#e91e78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
