@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 - 普發現金 10000.gov.tw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-main: #eb3c8c;
+      --pink-shadow: #a11a54;
+      --red-alert: #d42a1e;
+      --red-text: #bd2b26;
+      --navy-text: #1c2c4c;
+      --dark-text: #1a1a1a;
+      --bg-card: #f8f9f7;
+      --bg-page: #e9ecef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* 主卡片容器 */
+    .poster {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--bg-card);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 頂部粉紅標題區 */
+    .header {
+      background-color: var(--pink-main);
+      color: #ffffff;
+      padding: 36px 24px 44px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* 財政部與日期 */
+    .header-meta {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .ministry-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .header-date {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* 主標題：常見問題 */
+    .header h1 {
+      font-size: clamp(3.2rem, 11vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      line-height: 1.1;
+      text-shadow: 0 6px 0 var(--pink-shadow), 0 10px 18px rgba(0, 0, 0, 0.18);
+      margin-top: 8px;
+    }
+
+    /* 頂部波浪邊緣 */
+    .scallop-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background-image: radial-gradient(circle at 12px 14px, var(--bg-card) 12px, transparent 13px);
+      background-size: 24px 14px;
+      background-repeat: repeat-x;
+    }
+
+    /* 內容區 */
+    .content {
+      padding: 32px 40px 24px;
+    }
+
+    /* 問答區塊 */
+    .qa-section {
+      display: flex;
+      align-items: stretch;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .qa-icon-wrap {
+      flex: 0 0 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qa-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background-color: #dcdcdc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .qa-body {
+      flex: 1;
+      border-left: 2.5px solid #c5c5c5;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .qa-title {
+      font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+      font-weight: 900;
+      color: var(--navy-text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .qa-list {
+      list-style: none;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 900;
+      line-height: 1.65;
+      color: var(--dark-text);
+    }
+
+    .text-red {
+      color: var(--red-text);
+    }
+
+    .text-navy {
+      color: var(--navy-text);
+    }
+
+    /* 紅色警示橫幅 */
+    .warning-banner {
+      background-color: var(--red-alert);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 8px 0 28px;
+      box-shadow: 0 4px 12px rgba(212, 42, 30, 0.25);
+    }
+
+    .warning-banner span {
+      font-size: clamp(1.15rem, 3.6vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    /* 底部資訊區 */
+    .footer {
+      padding: 0 40px 36px;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      min-height: 115px;
+    }
+
+    .footer-info {
+      font-size: clamp(1.15rem, 3.4vw, 1.75rem);
+      font-weight: 900;
+      line-height: 1.55;
+      color: var(--dark-text);
+      z-index: 2;
+      max-width: 72%;
+    }
+
+    .footer-info a {
+      color: var(--red-alert);
+      text-decoration: none;
+    }
+
+    .footer-info a:hover {
+      text-decoration: underline;
+    }
+
+    .hotline {
+      color: var(--pink-main);
+    }
+
+    /* 右下角粉紅圓角標章 */
+    .promo-badge {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 210px;
+      height: 170px;
+      background-color: var(--pink-main);
+      border-top-left-radius: 140px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 26px 26px 32px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .promo-top {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .promo-main {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 5px;
+    }
+
+    .promo-num {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-right: 2px;
+    }
+
+    .promo-char {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .promo-bottom {
+      font-size: 0.5rem;
+      letter-spacing: 0.5px;
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    /* 手機版微調 */
+    @media (max-width: 600px) {
+      .header {
+        padding: 48px 16px 36px;
+      }
+      .header-meta {
+        top: 12px;
+        right: 14px;
+      }
+      .content {
+        padding: 24px 20px 16px;
+      }
+      .qa-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .qa-icon-wrap {
+        flex: none;
+      }
+      .qa-circle {
+        width: 84px;
+        height: 84px;
+      }
+      .qa-body {
+        border-left: none;
+        border-top: 2px solid #c5c5c5;
+        padding-left: 0;
+        padding-top: 14px;
+        width: 100%;
+      }
+      .footer {
+        padding: 0 20px 150px;
+      }
+      .footer-info {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="poster">
+    <!-- 頂部粉紅區 -->
+    <header class="header">
+      <div class="header-meta">
+        <div class="ministry-badge">
+          <!-- 財政部簡易向量圖標 -->
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" fill="#d9c08c" stroke="#5a4522" stroke-width="2"/>
+            <path d="M16 7V25M10 12H22M12 12V22M20 12V22" stroke="#3b2c12" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>財政部</span>
+        </div>
+        <div class="header-date">2027.02.01</div>
+      </div>
+
+      <h1>常見問題</h1>
+      <div class="scallop-wave" aria-hidden="true"></div>
+    </header>
+
+    <!-- 內容區 -->
+    <div class="content">
+      <!-- 問題一 -->
+      <section class="qa-section">
+        <div class="qa-icon-wrap">
+          <div class="qa-circle" aria-hidden="true">
+            <!-- 表單與金融卡 + 問號 SVG -->
+            <svg width="86" height="86" viewBox="0 0 100 100" fill="none">
+              <!-- 表單底板 -->
+              <rect x="18" y="24" width="46" height="60" rx="5" fill="#9c3b36"/>
+              <rect x="22" y="29" width="38" height="50" rx="2" fill="#ffffff"/>
+              <!-- 夾子 -->
+              <rect x="33" y="20" width="16" height="9" rx="3" fill="#4a5568"/>
+              <!-- 勾選與叉叉 -->
+              <rect x="26" y="36" width="8" height="8" rx="1" fill="#e2e8f0"/>
+              <path d="M27.5 40L29.5 42L33 38" stroke="#38a169" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="38" y="38" width="18" height="3" rx="1.5" fill="#cbd5e0"/>
+
+              <rect x="26" y="49" width="8" height="8" rx="1" fill="#e2e8f0"/>
+              <path d="M28 51L32 55M32 51L28 55" stroke="#e53e3e" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="38" y="51" width="18" height="3" rx="1.5" fill="#cbd5e0"/>
+
+              <rect x="26" y="62" width="8" height="8" rx="1" fill="#a0aec0"/>
+              <rect x="38" y="64" width="14" height="3" rx="1.5" fill="#cbd5e0"/>
+
+              <!-- 藍色金融卡 -->
+              <rect x="44" y="52" width="40" height="26" rx="4" fill="#2b6cb0"/>
+              <rect x="44" y="58" width="40" height="5" fill="#1a365d"/>
+              <rect x="49" y="67" width="8" height="5" rx="1" fill="#ecc94b"/>
+              <rect x="61" y="68" width="18" height="3" rx="1" fill="#90cdf4"/>
+
+              <!-- 紅色問號徽章 -->
+              <circle cx="72" cy="28" r="16" fill="#d42a1e"/>
+              <text x="72" y="36" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">?</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="qa-body">
+          <h2 class="qa-title">一、為什麼我的登記會失敗？</h2>
+          <ol class="qa-list">
+            <li>1. <span class="text-red">資訊輸入錯誤</span></li>
+            <li>2. <span class="text-navy">金融帳戶有問題</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 問題二 -->
+      <section class="qa-section">
+        <div class="qa-icon-wrap">
+          <div class="qa-circle" aria-hidden="true">
+            <!-- ATM 與郵局銀行 + 勾勾 SVG -->
+            <svg width="86" height="86" viewBox="0 0 100 100" fill="none">
+              <!-- ATM 機台 -->
+              <rect x="16" y="28" width="38" height="54" rx="4" fill="#a0aec0"/>
+              <rect x="21" y="34" width="28" height="18" rx="2" fill="#2b6cb0"/>
+              <text x="35" y="46" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="900">ATM</text>
+              <rect x="21" y="56" width="18" height="10" rx="1" fill="#edf2f7"/>
+              <rect x="21" y="70" width="28" height="4" rx="1" fill="#4a5568"/>
+
+              <!-- 綠色郵局/銀行建築 -->
+              <polygon points="68,46 46,60 90,60" fill="#2f855a"/>
+              <rect x="50" y="60" width="36" height="24" fill="#38a169"/>
+              <rect x="55" y="65" width="5" height="14" fill="#e6fffa"/>
+              <rect x="65.5" y="65" width="5" height="14" fill="#e6fffa"/>
+              <rect x="76" y="65" width="5" height="14" fill="#e6fffa"/>
+              <rect x="47" y="81" width="42" height="5" rx="1" fill="#22543d"/>
+
+              <!-- 綠色勾勾徽章 -->
+              <circle cx="72" cy="28" r="16" fill="#2f855a"/>
+              <path d="M64 28L70 34L81 22" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="qa-body">
+          <h2 class="qa-title">二、該如何補救？</h2>
+          <ol class="qa-list">
+            <li>1. <span class="text-red">重新線上登記</span></li>
+            <li>2. 到指定金融機構<span class="text-red">ATM機台</span>直接領取現金</li>
+            <li>3. <span class="text-red">郵局臨櫃</span>領取</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 紅色防詐騙警示橫幅 -->
+      <div class="warning-banner" role="alert">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 4L33 30H3L18 4Z" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M18 14V21" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="18" cy="25.5" r="1.8" fill="#ffffff"/>
+        </svg>
+        <span>請認明正確管道，勿信不明訊息</span>
+      </div>
+    </div>
+
+    <!-- 底部資訊與標章 -->
+    <footer class="footer">
+      <div class="footer-info">
+        <div>認明正確官網<a href="https://10000.gov.tw" target="_blank" rel="noopener noreferrer">10000.gov.tw</a></div>
+        <div>如遇可疑訊息撥打<span class="hotline">165反詐騙專線</span></div>
+      </div>
+
+      <div class="promo-badge" aria-label="全民+1 政府相挺 1普發現金">
+        <div class="promo-top">全民+1 政府相挺</div>
+        <div class="promo-main">
+          <span class="promo-num">1</span>
+          <span class="promo-char">普</span>
+          <span class="promo-char">發</span>
+          <span class="promo-char">現</span>
+          <span class="promo-char">金</span>
+        </div>
+        <div class="promo-bottom">減輕負擔・安定經濟・照顧民生・均衡發展</div>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
