@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>防詐騙宣導 - 財政部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      background-color: #f9f8f6;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 頂部粉紅區塊 */
+    .header {
+      position: relative;
+      background-color: #f05a9b;
+      padding: 28px 24px 36px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .header-meta {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .mof-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .mof-logo {
+      width: 22px;
+      height: 22px;
+      background-color: #f4d03f;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .header-date {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .main-title {
+      font-size: clamp(3.5rem, 12vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      text-shadow: 0 6px 0 #d81b60, 4px 6px 0 #d81b60;
+      margin-top: 10px;
+    }
+
+    /* 波浪分隔線 */
+    .wave-divider {
+      height: 16px;
+      width: 100%;
+      background-color: #f9f8f6;
+      background-image: radial-gradient(circle at 12px 0, #f05a9b 12px, transparent 13px);
+      background-size: 24px 16px;
+      background-repeat: repeat-x;
+    }
+
+    /* 主要內容區 */
+    .content {
+      padding: 28px 36px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .icon-wrap {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+    }
+
+    .info-text {
+      font-size: clamp(1.25rem, 4vw, 1.85rem);
+      font-weight: 900;
+      color: #2b2b2b;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+    }
+
+    .highlight-pink {
+      color: #e94589;
+    }
+
+    .highlight-red {
+      color: #e63e19;
+    }
+
+    /* 橘紅色警示膠囊 */
+    .alert-banner {
+      background-color: #f1481b;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: clamp(1.2rem, 4.2vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin: 24px 0 28px;
+      box-shadow: 0 4px 12px rgba(241, 72, 27, 0.25);
+    }
+
+    .alert-icon {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* 底部聯絡資訊 */
+    .footer-info {
+      font-size: clamp(1.15rem, 3.8vw, 1.7rem);
+      font-weight: 900;
+      color: #2b2b2b;
+      line-height: 1.5;
+      padding-right: 120px; /* 避開右下角徽章 */
+    }
+
+    .footer-info a {
+      text-decoration: none;
+    }
+
+    .footer-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* 右下角普發現金徽章 */
+    .corner-badge {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 220px;
+      height: 175px;
+      background-color: #ea4c89;
+      border-top-left-radius: 140px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 28px 34px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .badge-top {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .badge-main {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: 6px;
+    }
+
+    .badge-one {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-right: 2px;
+    }
+
+    .badge-circle {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .badge-bottom {
+      font-size: 0.5rem;
+      letter-spacing: 0.2px;
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    /* 手機版微調 */
+    @media (max-width: 520px) {
+      .content {
+        padding: 24px 20px 32px;
+      }
+      .info-item {
+        gap: 16px;
+      }
+      .icon-wrap {
+        width: 72px;
+        height: 72px;
+      }
+      .footer-info {
+        padding-right: 0;
+        padding-bottom: 110px;
+      }
+      .header-meta {
+        position: static;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="poster">
+    <!-- 頂部標題區 -->
+    <header class="header">
+      <div class="header-meta">
+        <div class="mof-brand">
+          <span class="mof-logo">財</span>
+          <span>財政部</span>
+        </div>
+        <div class="header-date">2027.02.01</div>
+      </div>
+      <h1 class="main-title">防詐騙</h1>
+    </header>
+
+    <!-- 波浪邊緣 -->
+    <div class="wave-divider"></div>
+
+    <!-- 內容區 -->
+    <section class="content">
+      <!-- 第一點：簡訊/電子郵件 -->
+      <div class="info-item">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#e6e6e6" />
+            <!-- 信封 -->
+            <rect x="44" y="26" width="34" height="24" rx="2" fill="#8b9dc3" />
+            <path d="M44 26 L61 39 L78 26" fill="none" stroke="#ffffff" stroke-width="2" />
+            <!-- 手機 -->
+            <g transform="rotate(-22 42 56)">
+              <rect x="28" y="34" width="28" height="46" rx="4" fill="#333333" />
+              <rect x="31" y="39" width="22" height="33" fill="#70b797" />
+              <rect x="38" y="75" width="8" height="2" rx="1" fill="#ffffff" />
+            </g>
+            <!-- @ 符號 -->
+            <circle cx="71" cy="51" r="10" fill="#ffffff" stroke="#8b9dc3" stroke-width="2"/>
+            <text x="71" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#555">@</text>
+            <!-- 紅色禁止符號 -->
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#e63917" stroke-width="8" />
+            <line x1="21" y1="21" x2="79" y2="79" stroke="#e63917" stroke-width="8" />
+          </svg>
+        </div>
+        <div class="info-text">
+          政府<span class="highlight-pink">不會主動</span>發簡訊或<br>
+          電子郵件通知領錢、登錄
+        </div>
+      </div>
+
+      <!-- 第二點：ATM/網銀 -->
+      <div class="info-item">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#e6e6e6" />
+            <!-- ATM 機台 -->
+            <rect x="26" y="22" width="48" height="58" rx="4" fill="#b0b8c1" />
+            <rect x="32" y="28" width="24" height="16" rx="2" fill="#4a90e2" />
+            <text x="44" y="39" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">ATM</text>
+            <!-- 鍵盤與出鈔口 -->
+            <rect x="32" y="48" width="24" height="10" fill="#ffffff" />
+            <rect x="32" y="64" width="24" height="4" fill="#444444" />
+            <rect x="60" y="32" width="8" height="12" fill="#666666" />
+            <!-- 紅色禁止符號 -->
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#e63917" stroke-width="8" />
+            <line x1="21" y1="21" x2="79" y2="79" stroke="#e63917" stroke-width="8" />
+          </svg>
+        </div>
+        <div class="info-text">
+          政府<span class="highlight-pink">不會</span>電話要求至ATM<br>
+          或網銀操作轉帳
+        </div>
+      </div>
+
+      <!-- 警示條 -->
+      <div class="alert-banner">
+        <span class="alert-icon">!</span>
+        <span>不明連結不點擊 個資不輸入</span>
+      </div>
+
+      <!-- 官網與專線 -->
+      <div class="footer-info">
+        <div>
+          認明正確官網<a href="https://10000.gov.tw" target="_blank" rel="noopener noreferrer" class="highlight-red">10000.gov.tw</a>
+        </div>
+        <div>
+          如遇可疑訊息撥打<span class="highlight-pink">165反詐騙專線</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右下角裝飾徽章 -->
+    <aside class="corner-badge">
+      <div class="badge-top">全民+1 政府相挺</div>
+      <div class="badge-main">
+        <span class="badge-one">1</span>
+        <span class="badge-circle">普</span>
+        <span class="badge-circle">發</span>
+        <span class="badge-circle">現</span>
+        <span class="badge-circle">金</span>
+      </div>
+      <div class="badge-bottom">減輕負擔・安定經濟・照顧民生・均衡發展</div>
+    </aside>
+  </main>
+
+</body>
+</html>
