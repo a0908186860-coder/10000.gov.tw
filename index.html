@@ -70,7 +70,7 @@
     <!-- ===== 圖 1（粉紅，佔一整個手機視窗）===== -->
     <div class="min-h-[100svh] bg-brand text-white flex flex-col px-5 pt-8 pb-6">
 
-           <!-- 行政院官方 Logo -->
+      <!-- 行政院官方 Logo -->
       <div class="flex justify-center">
         <div class="bg-white rounded-2xl shadow-lg px-5 py-3 lift hover:shadow-2xl">
           <img id="govLogo" src="gov_logo.png" alt="行政院 Executive Yuan"
@@ -84,12 +84,13 @@
           </div>
         </div>
       </div>
+
       <!-- 6 個導覽按鈕 -->
       <div class="grid grid-cols-2 gap-3 mt-9">
         <button onclick="location.href='eligibility.html'" class="lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">誰能領</button>
         <button onclick="location.href='receive.html'" class="lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">如何領</button>
         <button onclick="location.href='deposit.html'" class="lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">直接入帳</button>
-        <button onclick="location.href='faq.html'"class=" lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">常見問題</button>
+        <button onclick="location.href='faq.html'" class="lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">常見問題</button>
         <button onclick="location.href='anti-fraud.html'" class="lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">防詐騙專區</button>
         <button onclick="location.href='news.html'" class="lift bg-white text-brand-dark font-bold rounded-full py-3 text-[15px] hover:shadow-xl">最新消息</button>
       </div>
@@ -129,7 +130,7 @@
 
       <!-- 查詢登記結果 -->
       <div class="mt-6">
-        <button class="lift w-full bg-white rounded-2xl border-4 border-white/70 py-4 text-center hover:shadow-2xl">
+        <button type="button" onclick="checkRegisterStatus()" class="lift w-full bg-white rounded-2xl border-4 border-white/70 py-4 text-center hover:shadow-2xl">
           <span class="block font-black text-brand-dark text-xl leading-tight">查詢登記結果</span>
           <span class="block font-bold text-brand-dark text-lg mt-1">2月9日起開放</span>
         </button>
@@ -190,7 +191,7 @@
       <div>
         <label class="block font-bold text-[15px] mb-2">本人／代領人金融機構代號</label>
         <select id="f-bank" class="sel w-full rounded-xl border-2 border-gray-200 px-4 py-3 outline-none focus:border-brand transition-colors font-medium">
-         <option value="" selected disabled>請選擇金融機構</option>
+          <option value="" selected disabled>請選擇金融機構</option>
           <option value="004臺灣銀行股份有限公司">004 臺灣銀行</option>
           <option value="005臺灣土地銀行股份有限公司">005 臺灣土地銀行</option>
           <option value="006合作金庫商業銀行股份有限公司">006 合作金庫商業銀行</option>
@@ -229,9 +230,8 @@
           <option value="823將來商業銀行股份有限公司">823 將來商業銀行</option>
           <option value="824連線商業銀行股份有限公司">824 連線商業銀行</option>
           <option value="826樂天國際商業銀行股份有限公司">826 樂天國際商業銀行</option>
-
         </select>
-      </div>        
+      </div>
 
       <!-- 金融機構帳號 -->
       <div>
@@ -330,7 +330,23 @@
   ✅ 登記成功！請於 2/9 後查詢結果
 </div>
 
+<!-- 查詢結果彈跳視窗 -->
+<div id="resultModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center px-5">
+  <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl">
+    <div id="resultIcon" class="mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center"></div>
+    <h3 id="resultTitle" class="text-xl font-black mb-2"></h3>
+    <p id="resultDesc" class="text-sm text-gray-500 mb-6"></p>
+    <button type="button" onclick="closeResultModal()"
+            class="lift w-full bg-brand text-white font-bold rounded-xl py-3 hover-brand-dark">
+      我知道了
+    </button>
+  </div>
+</div>
+
 <script>
+  const STORAGE_KEY = 'register_submitted_time';
+  const THREE_MINUTES = 3 * 60 * 1000; // 3 分鐘（180,000 毫秒）
+
   // 初始化圖示
   window.addEventListener('DOMContentLoaded', function(){
     if(window.lucide) lucide.createIcons();
@@ -389,15 +405,53 @@
     showPage('page3');
   }
 
-  // 確認送出 → 回首頁
+  // 確認送出 → 記錄送出時間並回首頁
   function submitConfirm(){
+    localStorage.setItem(STORAGE_KEY, Date.now().toString());
+
     const t = document.getElementById('toast');
     t.classList.remove('hidden');
     setTimeout(()=> t.classList.add('hidden'), 2500);
     showPage('page1');
-    // 順手清空表單，方便下次填寫
-    document.getElementById('f-idnum').value='';
-    document.getElementById('f-account').value='';
+
+    // 清空表單，方便下次填寫
+    document.getElementById('f-idnum').value = '';
+    document.getElementById('f-account').value = '';
+    document.querySelectorAll('[data-healthcard]').forEach(el => el.value = '');
+  }
+
+  // 查詢登記結果（判斷是否在 3 分鐘內）
+  function checkRegisterStatus(){
+    const savedTime = localStorage.getItem(STORAGE_KEY);
+    const modal = document.getElementById('resultModal');
+    const icon  = document.getElementById('resultIcon');
+    const title = document.getElementById('resultTitle');
+    const desc  = document.getElementById('resultDesc');
+
+    const isValid = savedTime && (Date.now() - parseInt(savedTime, 10) < THREE_MINUTES);
+
+    if (isValid) {
+      icon.className = 'mx-auto mb-3 w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center';
+      icon.innerHTML = '<i data-lucide="check-circle-2" class="w-8 h-8"></i>';
+      title.textContent = '您已填答完畢';
+      title.className = 'text-xl font-black mb-2 text-emerald-700';
+      desc.textContent = '系統已收到您的登記資料，無須重複填寫。';
+    } else {
+      // 超過 3 分鐘自動清除過期紀錄
+      localStorage.removeItem(STORAGE_KEY);
+      icon.className = 'mx-auto mb-3 w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center';
+      icon.innerHTML = '<i data-lucide="alert-circle" class="w-8 h-8"></i>';
+      title.textContent = '您尚未填答';
+      title.className = 'text-xl font-black mb-2 text-rose-600';
+      desc.textContent = '查無登記紀錄，請下滑點擊「登記入帳」進行填寫。';
+    }
+
+    modal.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function closeResultModal(){
+    document.getElementById('resultModal').classList.add('hidden');
   }
 </script>
 </body>
